@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0c6b4f">
+  <meta name="description" content="Excel Formula Lab ห้องฝึกเขียนสูตร Excel ภาษาไทย พร้อมโจทย์ 2,000 ข้อ">
+  <title>Excel Formula Lab — ฝึกเขียนสูตร Excel 2,000 ข้อ</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">ข้ามไปยังเนื้อหา</a>
+
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#" aria-label="Excel Formula Lab หน้าหลัก">
+        <span class="brand-mark">fx</span>
+        <span>
+          <strong>Excel Formula Lab</strong>
+          <small>ฝึกให้คล่อง ใช้ได้จริง</small>
+        </span>
+      </a>
+      <div class="header-actions">
+        <button class="icon-button" id="themeToggle" type="button" aria-label="สลับโหมดสี">◐</button>
+        <button class="button button-primary compact" id="headerPractice" type="button">เริ่มฝึกทันที</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="shell hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">LEARN • PRACTICE • MASTER</p>
+          <h1>เขียนสูตร Excel ให้เป็น<br><span>จากโจทย์ที่เหมือนงานจริง</span></h1>
+          <p class="hero-lead">คลังแบบฝึกหัดภาษาไทย 2,000 ข้อ ครบตั้งแต่ SUM ไปจนถึงสูตร Microsoft 365 เลือกฝึกเป็นหมวด ตรวจคำตอบ และบันทึกความคืบหน้าอัตโนมัติ</p>
+          <div class="hero-actions">
+            <button class="button button-danger button-hero-start" id="heroPractice" type="button">
+              <span class="dice" aria-hidden="true">🎲</span>
+              <span><strong>เริ่มโจทย์แรก</strong><small>สุ่มจากง่าย → ยาก</small></span>
+              <span aria-hidden="true">→</span>
+            </button>
+            <button class="button button-secondary" data-tab-target="library" type="button">ดูคลังโจทย์</button>
+          </div>
+        </div>
+        <div class="hero-panel" aria-label="สรุปคลังการเรียน">
+          <div class="formula-window">
+            <div class="window-dots"><i></i><i></i><i></i><span>Formula bar</span></div>
+            <code>=XLOOKUP(A2, Products[ID], Products[Price])</code>
+            <div class="cell-grid" aria-hidden="true">
+              <span>A</span><span>B</span><span>C</span>
+              <span>SKU-014</span><span>เมาส์ไร้สาย</span><strong>฿890</strong>
+              <span>SKU-027</span><span>คีย์บอร์ด</span><strong>฿1,290</strong>
+            </div>
+          </div>
+          <div class="floating-badge"><b>2,000</b><span>โจทย์ฝึก</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="stats-strip">
+      <div class="shell stats-grid">
+        <div><b id="heroQuestionCount">2,000</b><span>โจทย์ทั้งหมด</span></div>
+        <div><b id="heroFunctionCount">100+</b><span>ฟังก์ชันสำคัญ</span></div>
+        <div><b id="heroCategoryCount">10</b><span>หมวดการเรียน</span></div>
+        <div><b id="heroProgress">0%</b><span>ความคืบหน้าของคุณ</span></div>
+      </div>
+    </section>
+
+    <nav class="course-nav" aria-label="เมนูการเรียน">
+      <div class="shell tab-list" role="tablist">
+        <button class="tab active" data-tab="library" role="tab" aria-selected="true" type="button">คลังโจทย์</button>
+        <button class="tab" data-tab="practice" role="tab" aria-selected="false" type="button">โหมดฝึก</button>
+        <button class="tab" data-tab="progress" role="tab" aria-selected="false" type="button">ความคืบหน้า</button>
+        <button class="tab" data-tab="cheatsheet" role="tab" aria-selected="false" type="button">สรุปสูตร</button>
+      </div>
+    </nav>
+
+    <div class="shell content-shell">
+      <section class="view active" id="view-library" role="tabpanel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow green">QUESTION LIBRARY</p>
+            <h2>เลือกเส้นทางฝึกของคุณ</h2>
+            <p>ค้นหาตามฟังก์ชัน กรองตามระดับ หรือเลือกทั้งหมวดแล้วฝึกต่อเนื่อง</p>
+          </div>
+          <button class="button button-primary" id="practiceSelectedTop" type="button">ฝึกโจทย์ที่เลือก</button>
+        </div>
+
+        <div class="filter-card">
+          <div class="filter-row main-filters">
+            <label class="search-field">
+              <span aria-hidden="true">⌕</span>
+              <input id="searchInput" type="search" placeholder="ค้นหา เช่น XLOOKUP, ยอดขาย, วันที่…" autocomplete="off">
+            </label>
+            <label>
+              <span class="sr-only">ระดับความยาก</span>
+              <select id="difficultyFilter">
+                <option value="all">ทุกระดับ</option>
+                <option value="beginner">พื้นฐาน</option>
+                <option value="intermediate">ปานกลาง</option>
+                <option value="advanced">ขั้นสูง</option>
+              </select>
+            </label>
+            <label>
+              <span class="sr-only">สถานะโจทย์</span>
+              <select id="statusFilter">
+                <option value="all">ทุกสถานะ</option>
+                <option value="new">ยังไม่ทำ</option>
+                <option value="done">ทำแล้ว</option>
+                <option value="correct">ตอบถูก</option>
+              </select>
+            </label>
+          </div>
+
+          <div class="category-heading">
+            <strong>หมวดสูตร</strong>
+            <div>
+              <button class="text-button" id="selectAllCategories" type="button">เลือกทุกหมวด</button>
+              <button class="text-button muted" id="clearCategories" type="button">ล้าง</button>
+            </div>
+          </div>
+          <div class="category-chips" id="categoryChips" aria-label="กรองหมวดสูตร"></div>
+        </div>
+
+        <div class="bulk-bar">
+          <label class="check-label">
+            <input id="selectPageCheckbox" type="checkbox">
+            <span>เลือกโจทย์ในหน้านี้</span>
+          </label>
+          <div class="bulk-actions">
+            <span id="resultSummary">พบ 2,000 ข้อ</span>
+            <button class="text-button" id="selectAllFiltered" type="button">เลือกทั้งหมดที่กรอง</button>
+            <button class="text-button muted" id="clearSelection" type="button">ล้างที่เลือก</button>
+            <span class="selection-count" id="selectionCount">เลือก 0 ข้อ</span>
+          </div>
+        </div>
+
+        <div class="exercise-list" id="exerciseList" aria-live="polite"></div>
+        <div class="empty-state" id="emptyState" hidden>
+          <span>⌕</span>
+          <h3>ยังไม่พบโจทย์ที่ตรงกัน</h3>
+          <p>ลองเปลี่ยนคำค้น ระดับ หรือเลือกหมวดเพิ่มเติม</p>
+          <button class="button button-secondary" id="resetFilters" type="button">ล้างตัวกรอง</button>
+        </div>
+        <nav class="pagination" id="pagination" aria-label="เปลี่ยนหน้าคลังโจทย์"></nav>
+      </section>
+
+      <section class="view" id="view-practice" role="tabpanel">
+        <div class="practice-layout">
+          <aside class="practice-sidebar">
+            <p class="eyebrow green">YOUR SESSION</p>
+            <h2>รอบฝึกนี้</h2>
+            <div class="session-ring" id="sessionRing"><span><b id="sessionDone">0</b><small>จาก <i id="sessionTotal">0</i></small></span></div>
+            <div class="mini-stat"><span>ตอบถูก</span><b id="sessionCorrect">0</b></div>
+            <div class="mini-stat"><span>คะแนนเฉลี่ย</span><b id="sessionAverage">0%</b></div>
+            <button class="button button-secondary full" id="backToLibrary" type="button">กลับไปเลือกโจทย์</button>
+          </aside>
+
+          <article class="practice-card" id="practiceCard">
+            <div class="practice-topline">
+              <div id="practiceMeta"></div>
+              <span class="question-counter" id="practiceCounter">ข้อ 1 / 1</span>
+            </div>
+            <h2 id="practiceTitle">เลือกโจทย์เพื่อเริ่มฝึก</h2>
+            <div class="scenario-box">
+              <span>โจทย์</span>
+              <p id="practiceDescription">เลือกจากคลังโจทย์ หรือกด “เริ่มฝึกทันที”</p>
+            </div>
+
+            <div class="mode-switch" aria-label="เลือกรูปแบบการตอบ">
+              <button class="active" data-practice-mode="tiles" type="button">เรียงชิ้นส่วนสูตร</button>
+              <button data-practice-mode="typing" type="button">พิมพ์สูตรเอง</button>
+            </div>
+
+            <div id="tileMode">
+              <label class="answer-label">คำตอบของคุณ</label>
+              <div class="answer-zone" id="answerZone" aria-label="สูตรที่กำลังเรียง"></div>
+              <p class="microcopy">แตะชิ้นส่วนด้านล่างตามลำดับ • แตะชิ้นส่วนในช่องคำตอบเพื่อนำออก</p>
+              <div class="token-pool" id="tokenPool"></div>
+            </div>
+
+            <div id="typingMode" hidden>
+              <label class="answer-label" for="formulaInput">คำตอบของคุณ</label>
+              <div class="formula-input-wrap"><span>fx</span><input id="formulaInput" type="text" spellcheck="false" autocomplete="off" placeholder="=SUM(A1:A10)"></div>
+              <p class="microcopy">ระบบไม่สนใจตัวพิมพ์เล็ก–ใหญ่และช่องว่าง</p>
+            </div>
+
+            <div class="hint-box" id="hintBox" hidden></div>
+            <div class="feedback" id="feedback" hidden></div>
+
+            <div class="practice-actions">
+              <div>
+                <button class="button button-secondary" id="hintButton" type="button">ดูคำใบ้</button>
+                <button class="button button-ghost" id="resetAnswer" type="button">ล้างคำตอบ</button>
+                <button class="button button-random" id="randomQuestion" type="button">🎲 สุ่มข้อใหม่</button>
+              </div>
+              <div>
+                <button class="button button-primary" id="checkAnswer" type="button">ตรวจคำตอบ</button>
+                <button class="button button-dark" id="nextQuestion" type="button" hidden>ข้อต่อไป →</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="view" id="view-progress" role="tabpanel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow green">PROGRESS</p>
+            <h2>ภาพรวมการฝึกของคุณ</h2>
+            <p>ข้อมูลเก็บเฉพาะในเบราว์เซอร์เครื่องนี้</p>
+          </div>
+          <button class="button button-ghost danger" id="resetProgress" type="button">เริ่มความคืบหน้าใหม่</button>
+        </div>
+        <div class="progress-cards">
+          <div class="metric-card"><span>ทำแล้ว</span><b id="metricDone">0</b><small>จาก 2,000 ข้อ</small></div>
+          <div class="metric-card"><span>ตอบถูก</span><b id="metricCorrect">0</b><small>ข้อ</small></div>
+          <div class="metric-card"><span>ความแม่นยำ</span><b id="metricAccuracy">0%</b><small>จากข้อที่ทำแล้ว</small></div>
+          <div class="metric-card"><span>ทำต่อเนื่อง</span><b id="metricStreak">0</b><small>ข้อที่ตอบถูกล่าสุด</small></div>
+        </div>
+        <div class="progress-panel">
+          <div class="panel-heading">
+            <div><h3>ความคืบหน้าตามหมวด</h3><p>ดูหมวดที่คล่องแล้วและหมวดที่ควรฝึกเพิ่ม</p></div>
+          </div>
+          <div id="categoryProgress" class="category-progress"></div>
+        </div>
+      </section>
+
+      <section class="view" id="view-cheatsheet" role="tabpanel">
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow green">FORMULA CHEAT SHEET</p>
+            <h2>สรุปสูตรที่ใช้ในคลังโจทย์</h2>
+            <p>ค้นหาชื่อฟังก์ชัน ความหมาย หรือตัวอย่างได้ทันที</p>
+          </div>
+        </div>
+        <div class="cheat-toolbar">
+          <label class="search-field">
+            <span aria-hidden="true">⌕</span>
+            <input id="cheatSearch" type="search" placeholder="ค้นหาฟังก์ชัน…">
+          </label>
+          <span id="cheatCount"></span>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>ฟังก์ชัน</th><th>ใช้ทำอะไร</th><th>ตัวอย่าง</th><th>หมวด</th></tr></thead>
+            <tbody id="cheatTable"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer>
+    <div class="shell footer-grid">
+      <div class="brand footer-brand"><span class="brand-mark">fx</span><span><strong>Excel Formula Lab</strong><small>เรียนรู้ทีละสูตร เก่งขึ้นทีละข้อ</small></span></div>
+      <p>สื่อฝึกฝนเพื่อการเรียนรู้ • ใช้งานได้บนคอมพิวเตอร์ แท็บเล็ต และมือถือ</p>
+    </div>
+  </footer>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="data/base-questions.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
